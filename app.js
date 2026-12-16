@@ -64,7 +64,7 @@
   //   - a road qualifies if at least half of it, or at least 150 m of it, is inside village limits
   //   - it belongs to a zone if at least 75 m (or half of its in-village length) is in that zone
   const STEP_M = 20; // sampling step along each road
-  const MIN_VILLAGE_M = 150, MIN_VILLAGE_SHARE = 0.5;
+  const MIN_VILLAGE_M = 125, MIN_VILLAGE_SHARE = 0.5;
   const MIN_ZONE_M = 75, MIN_ZONE_SHARE = 0.5;
   const segLen = (a, b) => Math.hypot((b[0] - a[0]) * M_LAT, (b[1] - a[1]) * M_LON);
 
@@ -100,7 +100,8 @@
   const STREETS = [];
   for (const s of STREET_INDEX) {
     const c = clipToVillage(s.lines);
-    if (c.inside < Math.min(MIN_VILLAGE_M, c.total * MIN_VILLAGE_SHARE)) continue;
+    const hasAddrs = window.ADDRESSES && ADDRESSES[s.name] && ADDRESSES[s.name].length > 0;
+    if (c.inside < Math.min(MIN_VILLAGE_M, c.total * MIN_VILLAGE_SHARE) && !(hasAddrs && c.inside > 0)) continue;
     const districts = s.district && s.district.length
       ? s.district
       : DISTRICTS.filter((d) => {
@@ -587,9 +588,14 @@
     updateScore();
 
     // frame the address (with some street around it), or the in-village part of the street
+    // (for border-hugging roads with explicit districts, frame all points inside the village bounding box)
     let bounds;
     if (q.addr) {
       bounds = L.latLng(q.addr.at).toBounds(500);
+    } else if (s.district && s.district.length) {
+      const box = cityBounds.pad(0.01);
+      const pts = s.lines.flat().filter((p) => box.contains(p));
+      bounds = L.latLngBounds(pts.length ? pts : s.cityLines.flat());
     } else {
       bounds = L.latLngBounds(s.cityLines.flat());
     }

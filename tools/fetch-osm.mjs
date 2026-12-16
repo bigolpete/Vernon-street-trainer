@@ -93,4 +93,38 @@ const zones = await (await fetch(ZONES_URL + "?" + zoneParams, { headers: { "Use
 writeFileSync("raw/zones.json", JSON.stringify(zones));
 console.log("  zone pieces:", zones.features.length);
 
+// Supplemental Village of Vernon streets missing from OpenStreetMap, from Waukesha County NG911 Centerlines.
+const COUNTY_ROADS_URL = "https://gis.waukeshacounty.gov/host/rest/services/NG911_Features/FeatureServer/5/query";
+const MISSING_OSM = [
+  "CARDINAL LN", "CARDINAL CT", "VAN BUREN DR", "CASTLE RD", "GUTHRIE SCHOOL RD",
+  "RIVERVIEW LN", "RIVERSIDE ST", "WALTER WAY", "LAKE DR", "SHERMAN CT",
+];
+const crParams = new URLSearchParams({
+  where: `fullname IN (${MISSING_OSM.map((n) => `'${n}'`).join(",")})`,
+  geometry: "-88.308,42.841,-88.187,42.931",
+  geometryType: "esriGeometryEnvelope",
+  inSR: "4326",
+  spatialRel: "esriSpatialRelIntersects",
+  outFields: "OBJECTID,fullname,fullstnm",
+  returnGeometry: "true",
+  outSR: "4326",
+  f: "json",
+});
+console.log("Fetching supplemental county road centerlines...");
+const crJson = await (await fetch(COUNTY_ROADS_URL, {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": HEADERS["User-Agent"] },
+  body: crParams,
+})).json();
+const countyRoads = (crJson.features || [])
+  .filter((f) => f.geometry && f.geometry.paths)
+  .map((f) => ({
+    id: f.attributes.OBJECTID,
+    fullname: (f.attributes.fullname || "").trim(),
+    fullstnm: (f.attributes.fullstnm || f.attributes.fullname || "").trim(),
+    paths: f.geometry.paths,
+  }));
+writeFileSync("raw/county-roads.json", JSON.stringify(countyRoads));
+console.log("  county road pieces:", countyRoads.length);
+
 console.log("Done. Now run: node tools/build-data.mjs");
