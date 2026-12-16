@@ -22,19 +22,25 @@ async function overpass(query) {
 
 mkdirSync("raw", { recursive: true });
 
-// Village of Vernon (admin_level 8) in Waukesha County, WI.
-const boundaryQ = `[out:json][timeout:90];
-rel["boundary"="administrative"]["admin_level"="8"]["name"="Village of Vernon"](42.80,-88.40,42.98,-88.10);
-out geom;`;
-
-console.log("Fetching village boundary...");
-const boundary = await overpass(boundaryQ);
+// Village of Vernon official municipal boundary from Waukesha County GIS (matches VEF01-VEF04 parcel fabric).
+const MUNI_URL = "https://gis.waukeshacounty.gov/host/rest/services/Basemap_Reference_Service/MapServer/0/query";
+const muniParams = new URLSearchParams({
+  where: "Dispatch_Muni_Code='VERN_V'",
+  outFields: "MUNINAME,Dispatch_Muni_Code",
+  returnGeometry: "true",
+  outSR: "4326",
+  f: "json",
+});
+console.log("Fetching village boundary from Waukesha County GIS...");
+const boundary = await (await fetch(MUNI_URL + "?" + muniParams, { headers: { "User-Agent": HEADERS["User-Agent"] } })).json();
 writeFileSync("raw/boundary.json", JSON.stringify(boundary));
-const relId = boundary.elements[0].id;
-console.log("  relations:", boundary.elements.map((e) => `${e.id} ${e.tags.name}`).join(", "));
+const allPts = boundary.features.flatMap((f) => f.geometry.rings.flat());
+const minLat = Math.min(...allPts.map((p) => p[1])), maxLat = Math.max(...allPts.map((p) => p[1]));
+const minLon = Math.min(...allPts.map((p) => p[0])), maxLon = Math.max(...allPts.map((p) => p[0]));
+console.log("  rings:", boundary.features.reduce((s, f) => s + f.geometry.rings.length, 0));
 
 const roadsQ = `[out:json][timeout:180];
-rel(${relId});
+rel["boundary"="administrative"]["admin_level"="8"]["name"="Village of Vernon"](42.80,-88.40,42.98,-88.10);
 map_to_area->.muni;
 way(area.muni)["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"];
 out geom tags;`;
@@ -45,10 +51,7 @@ writeFileSync("raw/roads.json", JSON.stringify(roads));
 console.log("  ways:", roads.elements.length);
 
 // Unlabeled background features: water, parks, railroads (bbox around the village + margin).
-const [s, w, n, e] = (() => {
-  const b = boundary.elements[0].bounds;
-  return [b.minlat - 0.02, b.minlon - 0.03, b.maxlat + 0.02, b.maxlon + 0.03];
-})();
+const [s, w, n, e] = [minLat - 0.02, minLon - 0.03, maxLat + 0.02, maxLon + 0.03];
 const bb = `(${s},${w},${n},${e})`;
 
 const featuresQ = `[out:json][timeout:180];

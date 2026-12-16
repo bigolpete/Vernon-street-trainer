@@ -15,9 +15,9 @@ Everything except the optional Satellite view works offline (Leaflet is bundled 
 ## Data sources and licenses
 | Data | Source | License |
 |---|---|---|
-| Roads, street names, village limits, water, parks, rail | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| Roads, street names, water, parks, rail | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Building footprints | Microsoft US Building Footprints, via the Waukesha County "Structures" layer | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
-| Zone boundaries, address points | Waukesha County GIS public map services | Public data, no warranty |
+| Village limits, zone boundaries, address points, supplemental centerlines | Waukesha County GIS public map services | Public data, no warranty |
 | Satellite imagery (optional view) | USGS The National Map (USDA NAIP) | Public domain |
 | Map library | [Leaflet](https://leafletjs.com) | BSD 2-Clause (notice kept in `vendor/leaflet`) |
 

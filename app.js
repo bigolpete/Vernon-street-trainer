@@ -292,6 +292,8 @@
   CITY_BOUNDARY.inner.forEach((r) =>
     L.polygon(r, { stroke: false, fillColor: "#222", fillOpacity: 0.35, interactive: false }).addTo(map));
   const cityLine = L.polygon(CITY_BOUNDARY.outer, { color: "#b3121b", weight: 2, fill: false, interactive: false }).addTo(map);
+  CITY_BOUNDARY.inner.forEach((r) =>
+    L.polygon(r, { color: "#b3121b", weight: 2, fill: false, interactive: false }).addTo(map));
   const cityBounds = cityLine.getBounds();
   map.fitBounds(cityBounds, { padding: [10, 10] });
   drawNetwork();
