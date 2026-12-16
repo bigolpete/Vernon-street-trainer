@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vernon Street Trainer</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css?v=202612161400" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Setup screen -->
+  <div id="setup" class="overlay">
+    <div class="card branded">
+      <header class="brand">
+        <div class="brand-text">
+          <div class="dept">Vernon</div>
+          <h1>Street Trainer</h1>
+        </div>
+      </header>
+      <p class="sub">Find the street on the map. Street names show up after you guess.</p>
+
+      <fieldset>
+        <legend>Street types</legend>
+        <label><input type="checkbox" name="cat" value="Primary" checked /> Primary <span class="count" data-cat="Primary"></span></label>
+        <label><input type="checkbox" name="cat" value="Secondary" checked /> Secondary <span class="count" data-cat="Secondary"></span></label>
+        <label><input type="checkbox" name="cat" value="Tertiary" /> Tertiary <span class="count" data-cat="Tertiary"></span></label>
+        <label><input type="checkbox" name="cat" value="Dead end" /> Courts &amp; dead ends <span class="count" data-cat="Dead end"></span></label>
+      </fieldset>
+
+      <fieldset class="stakes">
+        <legend>Up the stakes</legend>
+        <label><input type="checkbox" id="addrMode" /> <strong>Address mode</strong></label>
+        <div class="hint">Find a specific address, like S63W22985 Townline Rd. Click the building or the road in front of it. Zoom in to see buildings.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Area</legend>
+        <select id="district"></select>
+        <div class="hint">Zone boundaries from Waukesha County GIS.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Number of questions: <strong id="qcountLabel">10</strong></legend>
+        <input type="range" id="qcount" min="5" max="51" step="1" value="10" />
+        <div class="hint" id="qcountHint">Slide all the way right for every street.</div>
+      </fieldset>
+
+      <fieldset id="accuracyBox" class="hidden">
+        <legend>Address accuracy</legend>
+        <select id="tolerance">
+          <option value="easy" selected>Easy</option>
+          <option value="normal">Normal</option>
+          <option value="strict">Strict</option>
+        </select>
+      </fieldset>
+
+      <button id="startBtn" class="primary">Start</button>
+    </div>
+  </div>
+
+  <!-- In-game prompt bar -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="progress" id="progress"></div>
+      <div class="prompt">Find: <strong id="target"></strong> <span id="targetCat" class="badge"></span></div>
+    </div>
+    <div class="hud-right">
+      <span id="score" class="score"></span>
+      <button id="giveUpBtn">Show me</button>
+      <button id="quitBtn" class="ghost">Quit</button>
+    </div>
+  </div>
+
+  <!-- Result of one guess -->
+  <div id="feedback" class="panel hidden">
+    <div id="fbTitle" class="fb-title"></div>
+    <div id="fbBody"></div>
+    <button id="nextBtn" class="primary">Next</button>
+  </div>
+
+  <!-- End-of-round summary -->
+  <div id="summary" class="overlay hidden">
+    <div class="card wide branded">
+      <header class="brand">
+        <div class="brand-text">
+          <div class="dept">Round complete</div>
+          <h1 id="sumTitle"></h1>
+        </div>
+      </header>
+      <p class="sub">Click a street to see it on the map.</p>
+      <ol id="sumList"></ol>
+      <div class="row">
+        <button id="retryMissedBtn">Retry missed</button>
+        <button id="againBtn" class="primary">New round</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="basemapToggle" class="map-ctrl">
+    <select id="basemap" title="Map style">
+      <option value="streets">Street map</option>
+      <option value="satellite">Satellite</option>
+    </select>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/boundary.js?v=202612161400"></script>
+  <script src="data/districts.js?v=202612161400"></script>
+  <script src="data/network.js?v=202612161400"></script>
+  <script src="data/features.js?v=202612161400"></script>
+  <script src="data/streets.js?v=202612161400"></script>
+  <script src="data/addresses.js?v=202612161400"></script>
+  <script src="data/buildings.js?v=202612161400"></script>
+  <script src="app.js?v=202612161400"></script>
+</body>
+</html>

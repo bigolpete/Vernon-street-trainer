@@ -1,0 +1,43 @@
+# Curated street categories for Village of Vernon.
+# [Primary] = primary everywhere; [Secondary] = secondary wherever the road runs;
+# [Zone 1 (NE)] .. [Zone 4 (SW)] = optional per-zone secondary streets.
+# Everything else is Tertiary, except courts/circles and dead-end streets ("Courts & dead ends").
+# Used by tools/apply-curated-list.mjs to set the category column of data/streets.csv.
+
+[Primary]
+I-43
+State Highway 164
+Big Bend Drive
+National Avenue
+Forest Home Avenue
+Oakdale Drive
+Guthrie Drive
+Center Drive
+Edgewood Avenue
+Maple Avenue
+Townline Road
+
+[Secondary]
+Janesville Drive
+Crowbar Drive
+Craig Avenue
+Caldwell Road
+County Line Road
+Halverson Road
+Kelsey Avenue
+Hi-Lo Drive
+Artesian Avenue
+Skyline Avenue
+Hillview Drive
+Henneberry Drive
+Henneberry Avenue
+Denoon Road
+Cheri Avenue
+Karlstad Drive
+Evergreen Drive
+Prairieside Drive
+Longview Drive
+Maple Hill Drive
+Vernon Hills Drive
+River Avenue
+Woodland Lane

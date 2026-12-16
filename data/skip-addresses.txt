@@ -1,0 +1,3 @@
+# Addresses to never ask in address mode (one per line, written the way the game shows it).
+# Example:
+# S63W22985 Townline Rd
