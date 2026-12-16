@@ -300,7 +300,7 @@
   map.on("zoomend", () => { drawNetwork(); updateBuildings(); });
   updateBuildings();
   window.trainerMap = map; // handy for debugging in the browser console
-  map.setMaxBounds(cityBounds.pad(0.35));
+  map.setMaxBounds(cityBounds.pad(1.0));
 
   const districtLayer = L.layerGroup().addTo(map);
   const guessLayer = L.layerGroup().addTo(map);
