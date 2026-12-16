@@ -77,6 +77,9 @@ const readRoads = (p) => {
     if (!w.tags) continue;
     if (RENAME_WAYS[w.id]) w.tags.name = RENAME_WAYS[w.id];
     else if (RENAME_NAMES[w.tags.name]) w.tags.name = RENAME_NAMES[w.tags.name];
+    else if (!w.tags.name && w.tags.highway === "motorway" && /(^|;)\s*I\s*43(\s*;|$)/.test(w.tags.ref || "")) {
+      w.tags.name = "Rock Freeway";
+    }
     else if (/^County Highway /.test(w.tags.name || "") && w.tags.name_1 && !/^County Highway /.test(w.tags.name_1)) {
       w.tags.name = w.tags.name_1;
     }
