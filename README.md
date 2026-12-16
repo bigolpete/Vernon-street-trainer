@@ -61,7 +61,7 @@ streets. Addresses come from the Waukesha County NG911 Site Address points for t
 (`VERN_V`, unit/suite records skipped). A guess counts if it is within the chosen distance of the
 address point, on the address's own building, **or** on the right street within that distance of the
 spot directly in front of the address. Distances: Easy 250 m (default), Normal 125 m, Strict 75 m.
-Street questions (address mode off) always accept clicks within 50 m of the road.
+Street questions (address mode off) always accept clicks within 75 m of the road.
 
 To skip an address (a shed or lot with no real building), add it to `data/skip-addresses.txt`, one
 per line, written the way the game shows it, then rebuild.

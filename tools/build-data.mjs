@@ -100,13 +100,22 @@ for (const w of roadsRaw.elements) {
   g.rank = Math.max(g.rank, RANK[w.tags.highway.replace("_link", "")] || 0);
 }
 
+// Skip stray outside-village stubs that share a name with a Vernon road.
+const SKIP_WAYS = new Set([624591556]); // Muskego side stub of Denoon Rd near Lake Denoon
+
 // Include any RENAME_WAYS from networkRaw that weren't in roadsRaw (because they were unnamed in OSM)
+// and attach all WI 164 segments (including shared Big Bend Dr / Clark St pieces) to State Highway 164.
 if (networkRaw) {
   for (const w of networkRaw.elements) {
-    if (RENAME_WAYS[w.id] && w.geometry) {
+    if (!w.geometry || SKIP_WAYS.has(w.id)) continue;
+    if (RENAME_WAYS[w.id]) {
       const name = w.tags.name;
       if (!geo.has(name)) geo.set(name, { lines: [], rank: 1 });
       geo.get(name).lines.push(w.geometry.map((p) => [r5(p.lat), r5(p.lon)]));
+    }
+    if (/(^|;)\s*WI\s*164(\s*;|$)/.test(w.tags?.ref || "") && w.tags?.name !== "State Highway 164") {
+      if (!geo.has("State Highway 164")) geo.set("State Highway 164", { lines: [], rank: 5 });
+      geo.get("State Highway 164").lines.push(w.geometry.map((p) => [r5(p.lat), r5(p.lon)]));
     }
   }
 }
@@ -117,7 +126,7 @@ if (networkRaw) {
   const outside = new Map();
   const have = new Set(roadsRaw.elements.map((w) => w.id));
   for (const w of networkRaw.elements) {
-    if (!w.tags.name || have.has(w.id) || !geo.has(w.tags.name)) continue;
+    if (!w.tags.name || have.has(w.id) || SKIP_WAYS.has(w.id) || !geo.has(w.tags.name)) continue;
     if (!outside.has(w.tags.name)) outside.set(w.tags.name, []);
     outside.get(w.tags.name).push(w.geometry.map((p) => [r5(p.lat), r5(p.lon)]));
   }

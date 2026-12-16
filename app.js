@@ -338,10 +338,10 @@
   districtSel.innerHTML = '<option value="">Whole village</option>' +
     DISTRICTS.map((d) => `<option value="${esc(d.name)}">${esc(d.name)}</option>`).join("");
 
-  // Click accuracy. Street mode: always within 50 m of the road (no choice shown).
-  // Address mode: within the chosen distance of the address point, or on the road (50 m) within
+  // Click accuracy. Street mode: always within 75 m of the road (no choice shown).
+  // Address mode: within the chosen distance of the address point, or on the road (75 m) within
   // that distance of the spot in front of the address. Default is the most generous, 250 m.
-  const STREET_TOLERANCE = 50;
+  const STREET_TOLERANCE = 75;
   const ACCURACY = {
     street: { easy: STREET_TOLERANCE, normal: STREET_TOLERANCE, strict: STREET_TOLERANCE },
     address: { easy: 250, normal: 125, strict: 75 },
